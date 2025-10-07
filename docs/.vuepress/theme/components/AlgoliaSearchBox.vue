@@ -67,7 +67,14 @@ export default {
     },
 
     update (options, lang) {
-      this.$el.innerHTML = '<input id="algolia-search-input" class="search-query">'
+      // remove unsafe innerHTML assignment to avoid XSS and DOM clobbering
+      const existing = this.$el.querySelector('#algolia-search-input')
+      if (!existing) {
+        const input = document.createElement('input')
+        input.id = 'algolia-search-input'
+        input.className = 'search-query'
+        this.$el.appendChild(input)
+      }
       this.initialize(options, lang)
     }
   }

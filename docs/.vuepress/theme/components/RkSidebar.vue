@@ -46,6 +46,7 @@
       type="a"
       :href="buySection.store"
       target="_blank"
+      rel="noopener noreferrer"
       no-caps
       rounded
       dense
@@ -118,11 +119,14 @@ export default {
       return Buy[match[0]]
     },
     showBuyButton(){
-      const queryString = window.location.search;
-      const urlParams = new URLSearchParams(queryString);
+      // avoid SSR reference error when window is undefined
+      if (typeof window === 'undefined') {
+        return true
+      }
+      const queryString = window.location.search
+      const urlParams = new URLSearchParams(queryString)
       const buyButton = urlParams.get('buyBtn')
-
-      return buyButton == 'false' ? false:true;
+      return buyButton === 'false' ? false : true
     }
   },
 
