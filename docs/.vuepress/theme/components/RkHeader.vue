@@ -13,7 +13,7 @@
         <div class="absolute-full" style="background-color: rgba(0,0,0,0.2)"></div>
         <div class="full-width content q-gutter-y-md text-white q-px-md" style="z-index: 1">
           <div class="text-h2 text-weight-regular">{{ header.title }}</div>
-          <div class="text-h5 text-weight-light" v-html="header.caption"></div>
+          <div class="text-h5 text-weight-light">{{ header.caption }}</div>
           <div class="row q-gutter-xs">
             <q-btn
               v-for="(tag, id) of header.tags"
